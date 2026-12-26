@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bot demo</title>
+<style>
+:root{color-scheme:light dark;--nen:#f6f5f1;--the:#fff;--chu:#191917;--mo:#66645d;--ke:#e2e0d8;--lai:#0b7a3e;--lo:#b3261e}
+@media(prefers-color-scheme:dark){:root{--nen:#141413;--the:#1e1e1c;--chu:#f0eee7;--mo:#a3a097;--ke:#33322e;--lai:#4fc27f;--lo:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 16px 48px}.demo{font-weight:600;margin:0 0 20px}.demo span{color:var(--mo);font-weight:400}
+.to{font-size:clamp(44px,13vw,68px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}.phu{color:var(--mo);margin:6px 0 0}
+section{background:var(--the);border:1px solid var(--ke);border-radius:12px;padding:6px 16px;margin-top:16px}h2{font-size:15px;margin:28px 0 0}h2+section{margin-top:8px}
+.h{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--ke)}.h:first-child{border-top:0}.h b{display:block;font-weight:600}.h small{color:var(--mo);font-size:14px;display:block}
+.p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.lai{color:var(--lai)}.lo{color:var(--lo)}footer{color:var(--mo);font-size:14px;margin-top:20px}#cu{color:var(--lo);font-weight:600}
+</style></head><body><main>
+<p class="demo">Bot giao dịch chạy thử. <span>Tiền demo, không phải tiền thật.</span></p>
+<p class="to" id="tong">…</p><p class="phu" id="phu"></p><p id="cu" hidden></p>
+<h2>Từng con bot</h2><section id="bot"></section>
+<h2>Sắp tới</h2><section id="toi"></section>
+<h2>Thị trường</h2><section id="tt"></section>
+<footer id="ft"></footer>
+</main><script>
+const $=i=>document.getElementById(i),n2=v=>String(v).padStart(2,'0'),so=(v,d=2)=>Math.abs(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}),dau=v=>v>0?'+':v<0?'−':'',lop=v=>v>0?'lai':v<0?'lo':'';
+const dem=s=>{s=Math.max(0,Math.floor(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d} ngày ${n2(h)}:${n2(m)}:${n2(s%60)}`:`${n2(h)}:${n2(m)}:${n2(s%60)}`};
+const gio=t=>new Date(t*1e3).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+const hang=(a,b,c,l='',g='')=>{const h=document.createElement('div');h.className='h';const x=document.createElement('div'),y=document.createElement('div'),t=document.createElement('b'),s=document.createElement('small'),p=document.createElement('b'),q=document.createElement('small');t.textContent=a;s.textContent=b;p.textContent=c;p.className=l;q.textContent=g;y.className='p';x.append(t,s);y.append(p,q);h.append(x,y);return h};
+const ML=[];for(let h=7;h<18;h++)for(const m of[0,15,30,45])ML.push(h*60+m);const CH=[5,241,481,721,812,872,961,1141,1201],TR=[];for(let h=0;h<24;h+=2)TR.push(h*60+22);
+const ke=(L,n)=>{const d=Math.floor(n/86400)*86400;for(const m of L)if(d+m*60>n)return d+m*60;return d+86400+L[0]*60};
+let D=null,moc=[];
+function ve(){const c=D.bot.chinh,m=D.bot.ml,t=c.lai+m.lai;$('tong').textContent=`${dau(t)}${so(t)} USD`;$('tong').className='to '+lop(t);const mo=c.mo+m.mo,dg=c.dong+m.dong;$('phu').textContent=`${dau(t)}${so(t/D.von_dau*100)}% trên vốn ${so(D.von_dau,0)} USD. ${dg} lệnh đã đóng, ${mo} lệnh đang mở.`;
+$('bot').replaceChildren(...[['Bot chính',c],['Bot học máy',m]].map(([k,b])=>hang(k,b.dong?`${b.dong} lệnh đã đóng, thắng ${b.thang}`:'Chưa đóng lệnh nào',`${dau(b.lai)}${so(b.lai)} USD`,lop(b.lai),`${b.mo} lệnh đang mở`)));
+const n=Date.now()/1e3;moc=[['Bot học máy xét lệnh',()=>ke(ML,Date.now()/1e3)],['Bot chính xét lệnh',()=>ke(CH,Date.now()/1e3)],...D.tin.filter(x=>x[0]>n).slice(0,3).map(x=>[x[1],()=>x[0]])];$('toi').replaceChildren(...moc.map(x=>hang(x[0],gio(x[1]()),'')));
+const T={risk_on:'Khỏe',neutral:'Bình thường',risk_off:'Yếu, bot đang giảm vốn đánh'}[D.thi_truong]||'Chưa rõ',v=D.vix;$('tt').replaceChildren(hang('Trạng thái','Theo cách chấm của bot chính',T),hang('Chỉ số sợ hãi VIX',v<15?'Thị trường yên':v<20?'Bình thường':v<30?'Lo lắng':'Hoảng loạn',so(v),'',`hôm trước ${so(D.vix_truoc)}`),hang('Chứng khoán Mỹ (S&P 500)',`Phiên ${D.ngay_so.split('-').reverse().join('/')}`,`${dau(D.sp_doi)}${so(D.sp_doi)}%`,lop(D.sp_doi)));nhip()}
+function nhip(){if(!D)return;const n=Date.now()/1e3;[...$('toi').children].forEach((h,i)=>{const t=moc[i][1]();h.querySelector('.p b').textContent=t>n?dem(t-n):'Đã ra';h.querySelector('small').textContent=gio(t)});$('ft').textContent=`Số liệu lúc ${gio(D.luc)} (giờ Việt Nam). Cập nhật 2 tiếng một lần, lần tới sau ${dem(ke(TR,n)+180-n)}.`;const c=(n-D.luc)/3600;$('cu').hidden=c<5;$('cu').textContent=`Số liệu đã cũ ${Math.floor(c)} giờ, có thể máy chủ đang trục trặc.`}
+async function tai(){try{const r=await fetch('so_lieu.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();ve()}catch{if(!D){$('tong').textContent='Chưa tải được số liệu';}}}
+tai();setInterval(tai,3e5);setInterval(nhip,1e3);
+</script></body></html>
