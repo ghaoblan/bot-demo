@@ -9,14 +9,15 @@ main{max-width:640px;margin:0 auto;padding:28px 16px 48px}.demo{font-weight:600;
 section{background:var(--the);border:1px solid var(--ke);border-radius:12px;padding:6px 16px;margin-top:16px}h2{font-size:15px;margin:28px 0 0}h2+section{margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--ke)}.h:first-child{border-top:0}.h b{display:block;font-weight:600}.h small{color:var(--mo);font-size:14px;display:block}
 .p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.lai{color:var(--lai)}.lo{color:var(--lo)}.ghi{color:var(--mo);font-size:14px;margin:8px 0 0}footer{color:var(--mo);font-size:14px;margin-top:20px}#cu{color:var(--lo);font-weight:600}
+.vaolab{display:block;width:fit-content;margin:0 0 24px;padding:11px 18px;border-radius:10px;background:var(--chu);color:var(--nen);font-weight:600;text-decoration:none}.vaolab:focus-visible{outline:2px solid var(--chu);outline-offset:3px}
 </style></head><body><main>
 <p class="demo">Bot giao dịch chạy thử. <span>Tiền demo, không phải tiền thật.</span></p>
+<a class="vaolab" href="lab/">Mở phòng thí nghiệm</a>
 <p class="to" id="tong">…</p><p class="phu" id="phu"></p><p id="cu" hidden></p>
 <h2>Lãi lỗ thả nổi</h2><section id="mo"></section><p class="ghi" id="ghi" hidden></p>
 <h2>Từng con bot</h2><section id="bot"></section>
 <h2>Sắp tới</h2><section id="toi"></section>
 <h2>Thị trường</h2><section id="tt"></section>
-<p style="margin:24px 0 0"><a href="lab/" style="color:inherit;font-weight:600">Phòng thí nghiệm: bot trên giấy, thùng rác, bảng brainstorm →</a></p>
 <footer id="ft"></footer>
 </main><script>
 const $=i=>document.getElementById(i),n2=v=>String(v).padStart(2,'0'),so=(v,d=2)=>Math.abs(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}),dau=v=>v>0?'+':v<0?'−':'',lop=v=>v>0?'lai':v<0?'lo':'';
