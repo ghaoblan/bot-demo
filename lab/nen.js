@@ -2,7 +2,7 @@
 (function(g){
 g.Nen=function(cv,doc,chon){
 const M=g.May,X=cv.getContext('2d'),RM=62,BM=22;let raw=null,K={},d=null,kh=1,min=1,L=[],xem=-1,sl=2,bw=8,giua=0,W=0,H=0,ro=null,cho=0;
-const mau=()=>{const s=getComputedStyle(document.documentElement),v=k=>s.getPropertyValue('--'+k).trim();return{chu:v('chu'),mo:v('mo'),ke:v('ke'),the:v('the'),lai:v('lai'),lo:v('lo'),a:v('a'),b:v('b')}};
+const que=document.createElement('i');que.hidden=true;cv.after(que);const mau=()=>{const v=k=>{que.style.color=`var(--${k})`;return getComputedStyle(que).color};return{chu:v('chu'),mo:v('mo'),ke:v('ke'),the:v('the'),lai:v('lai'),lo:v('lo'),a:v('a'),b:v('b')}};
 const so=(v,n=sl)=>v.toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n});
 const tim=t=>{let a=0,b=d.t.length-1;while(a<b){const m=(a+b+1)>>1;if(d.t[m]<=t)a=m;else b=m-1}return a};
 const khung=k=>K[k]||(K[k]=M.gop(raw,k));
