@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Bản đồ chiến thuật</title>
+<meta name="claude:search" content="Danh mục chiến thuật giao dịch chia theo công dụng: đoán giá, theo đà, đoán biến động, đọc đám đông, lọc lệnh, quản lý lệnh. Có trang xem từng bot được ghép từ những chiến thuật nào. Tìm kiếm và lọc theo kết quả. Còn gọi là sổ chiến thuật, danh sách bot demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--nen:light-dark(#fff,#101010);--the:light-dark(#fff,#181818);--chu:light-dark(#0f0f0f,#f3f3f3);--mo:light-dark(#666,#a0a0a0);--ke:light-dark(#e5e5e5,#303030);--a:light-dark(#1240e0,#8aa2ff);--lai:light-dark(#0b7a3e,#4fc27f);--lo:light-dark(#b3261e,#ff8a80);
+--d:light-dark(#0b8a47,#3fb574);--g:light-dark(#2a5bd7,#6f93ff);--u:light-dark(#d98a00,#e8ab3c);--y:light-dark(#8d8a80,#8a877d);--x:light-dark(#d9b7b2,#6b3f3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 64px}h1{font-size:clamp(32px,6vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:25px;line-height:1.2;margin:0 0 2px}h3{font-size:15px;margin:20px 0 6px;color:var(--mo);font-weight:600}p{margin:0;max-width:68ch}.mo{color:var(--mo)}a{color:var(--a)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tab{display:flex;gap:4px;margin:20px 0 16px;border-bottom:1px solid var(--ke)}.tab a{padding:10px 16px;min-height:44px;color:var(--mo);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}.tab a[aria-current]{color:var(--chu);border-color:var(--chu)}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.loc input{flex:1 1 220px;height:44px;border:1px solid var(--ke);border-radius:8px;background:var(--the);padding:0 12px}
+.loc button{min-height:44px;padding:0 12px;border:1px solid var(--ke);border-radius:8px;background:var(--the);display:flex;align-items:center;gap:8px}.loc button[aria-pressed=true]{background:var(--chu);color:var(--nen);border-color:var(--chu)}
+i{display:inline-block;flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.d{--c:var(--d)}.g{--c:var(--g)}.u{--c:var(--u)}.y{--c:var(--y)}.x{--c:var(--x)}
+.hai{display:grid;gap:28px}#lop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+#lop button{text-align:left;background:var(--the);border:1px solid var(--ke);border-radius:10px;padding:11px 12px;display:grid;gap:3px;align-content:start}#lop b{line-height:1.25}#lop small{color:var(--mo);font-size:14px;line-height:1.35}#lop button[aria-pressed=true]{border-color:var(--chu);box-shadow:inset 0 0 0 1px var(--chu)}
+.dai{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.dai i{width:8px;height:8px;border-radius:2px}
+.nhom{margin-bottom:38px}.o{background:var(--the);border:1px solid var(--ke);border-radius:12px;overflow:hidden}
+div.r{scroll-margin-top:16px;border-top:1px solid var(--ke)}div.r:first-child{border:0}div.r>.s{padding:12px 14px;display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 12px}summary::-webkit-details-marker{display:none}
+.r>.s i{margin-top:7px}.r>.s>div{display:grid;gap:1px}.r b{font-weight:600}.kq{color:var(--mo)}.tt{font-size:14px;color:var(--mo)}
+.bots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bots a{font-size:14px;padding:3px 9px;border:1px solid var(--ke);border-radius:7px;text-decoration:none;color:var(--chu);background:var(--nen)}
+.sau{padding:0 14px 14px 36px;font-size:14px;color:var(--mo)}.sau ul{margin:6px 0 0;padding-left:16px;overflow-wrap:anywhere}.sau li{margin-bottom:5px}
+#bots{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));align-items:start}.bot{background:var(--the);border:1px solid var(--ke);border-radius:12px;padding:16px;scroll-margin-top:16px}.bot:target{box-shadow:0 0 0 2px var(--a)}
+.dau{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.dau h2{font-size:20px}.dau b{white-space:nowrap;font-variant-numeric:tabular-nums}.lai{color:var(--lai)}.lo{color:var(--lo)}
+.ghep{margin:12px 0;display:grid;gap:8px}.ghep>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}.ghep span{color:var(--mo);font-size:14px;padding-top:2px}.ghep a{display:block;text-decoration:none;color:var(--chu);font-weight:600}.ghep a:hover{color:var(--a)}
+.bot details summary{cursor:pointer;color:var(--a);min-height:32px;padding-top:6px}dl{margin:4px 0 0;font-size:15px}dt{color:var(--mo);font-size:14px;margin-top:8px}dd{margin:0}
+.chon{box-shadow:inset 0 0 0 2px var(--a)}[hidden]{display:none!important}@media(min-width:900px){.hai{grid-template-columns:330px minmax(0,1fr)}#lop{grid-template-columns:1fr;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px}}
+@media(max-width:899px){#lop small{display:none}}
+</style></head><body><main>
+<p style="margin-bottom:12px"><a href="../">← Phòng thí nghiệm</a></p><h1>Bản đồ chiến thuật</h1><p class="mo" id="dem">Đang tải…</p>
+<nav class="tab"><a href="#chien-thuat" id="t1">Chiến thuật</a><a href="#bot" id="t2">Bot</a></nav>
+<div id="v1"><div class="loc"><input id="tim" type="search" placeholder="Tìm: vàng, đám đông, SL…" aria-label="Tìm chiến thuật"><span id="tt" style="display:contents"></span></div>
+<div class="hai"><div id="lop"></div><div id="ds"></div></div></div>
+<div id="v2" hidden><p class="mo" style="margin-bottom:16px">Mỗi bot là nhiều chiến thuật ghép lại. Bấm một chiến thuật để xem nó. Tiền demo, không phải tiền thật. <span id="luc"></span></p><div id="bots"></div></div>
+</main><script>{
+const $=i=>document.getElementById(i),es=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bo=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const LOP={gia:['Đoán giá','Giá sắp lên hay xuống?'],da:['Bám theo đà','Giá đang chạy, có theo không?'],nguoc:['Mua lùi, đánh ngược','Giá vừa đi quá, có quay lại không?'],bd:['Đoán biến động','Sắp chạy mạnh, êm, hay sập?'],dam:['Đọc đám đông','Người khác đang kẹt ở phía nào?'],lich:['Canh lịch và tin','Hôm nay, giờ này có gì đặc biệt?'],loc:['Lọc lệnh','Kèo này có đáng vào không?'],ql:['Quản lý lệnh','SL, TP ở đâu, khi nào ra?'],von:['Chia vốn, thi FTMO','Đánh cỡ nào để không cháy?'],soi:['Soi và kiểm tra','Người khác đánh gì, số có thật không?']};
+const TT={d:'Đang dùng',g:'Ghi giấy',u:'Đáng đào tiếp',y:'Tham khảo',x:'Đã thử, bỏ'},TH='dguyx';let D,lop=null,tt=null;
+const loc=(boLop)=>{const q=bo($('tim').value).split(/\s+/).filter(Boolean);return D.r.filter(x=>(boLop||!lop||x.l===lop)&&(!tt||x.t===tt)&&q.every(z=>x.tk.includes(z)))};
+const ten=k=>D.b.find(b=>b.id===k).n;
+function hang(x){return`<div class="r ${x.t}" id="ct-${x.i}"><div class="s"><i role="img" aria-label="${TT[x.t]}"></i><div><b>${es(x.n)}</b><span>${es(x.w)}</span><span class="kq">${es(x.r)}</span>${x.b?`<div class="bots">${x.b.map(k=>`<a href="#bot-${k}">${es(ten(k))}</a>`).join('')}</div>`:''}</div></div></div>`}
+function ve(){const A=loc(true),L=loc();$('lop').innerHTML=Object.entries(LOP).map(([k,v])=>{const M=A.filter(x=>x.l===k);return`<button type="button" data-l="${k}" aria-pressed="${lop===k}"><b>${v[0]} <span class="mo" style="font-weight:400">${M.length}</span></b><small>${v[1]}</small><span class="dai" aria-hidden="true">${M.map(x=>`<i class="${x.t}"></i>`).join('')}</span></button>`}).join('');
+$('ds').innerHTML=Object.entries(LOP).map(([k,v])=>{const M=L.filter(x=>x.l===k);if(!M.length)return'';return`<section class="nhom"><h2>${v[0]}</h2><p class="mo">${v[1]}</p>${[...new Set(M.map(x=>x.m))].map(m=>`<h3>${es(m)}</h3><div class="o">${M.filter(x=>x.m===m).map(hang).join('')}</div>`).join('')}</section>`}).join('')||'<p>Không thấy chiến thuật nào khớp. Thử bỏ bớt bộ lọc.</p>';
+for(const b of $('tt').children)b.setAttribute('aria-pressed',b.dataset.t===tt)}
+function bots(){const VAO=['gia','da','nguoc','bd','dam','lich'],P=[['Vào lệnh nhờ',VAO],['Lọc bằng',['loc']],['Ra lệnh bằng',['ql']],['Giữ vốn bằng',['von']]],so=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+$('bots').innerHTML=D.b.map(b=>{const R=D.r.filter(x=>x.b&&x.b.includes(b.id));return`<article class="bot" id="bot-${b.id}"><div class="dau"><h2>${es(b.n)}</h2>${b.d?`<b class="${b.d[0]>0?'lai':b.d[0]<0?'lo':''}">${so(b.d[0])} USD</b>`:''}</div><p class="tt">${es(b.c[0])}. ${!b.d?'':(b.d[1]?`Đã đóng ${b.d[1]} lệnh, thắng ${b.d[2]}`:'Chưa đóng lệnh nào')+(b.d[3]?`, đang mở ${b.d[3]}`:'')+'.'}</p><div class="ghep">${P.map(([t,l])=>{const M=R.filter(x=>l.includes(x.l));return M.length?`<div><span>${t}</span><div>${M.map(x=>`<a href="#ct-${x.i}">${es(x.n)}</a>`).join('')}</div></div>`:''}).join('')}</div><p class="kq">${es(b.r)}</p><details><summary>Luật đầy đủ</summary><dl>${['','Vào lệnh','Ra lệnh','SL','TP','Cỡ lệnh','Giờ chạy (Việt Nam)','Khi nào nghỉ'].map((t,i)=>i&&b.c[i]?`<dt>${t}</dt><dd>${es(b.c[i])}</dd>`:'').join('')}</dl></details></article>`}).join('')}
+function di(){const h=location.hash.slice(1),b=h==='bot'||h.startsWith('bot-');$('v1').hidden=b;$('v2').hidden=!b;$(b?'t2':'t1').setAttribute('aria-current','page');$(b?'t1':'t2').removeAttribute('aria-current');if(h.startsWith('ct-')){lop=tt=null;$('tim').value='';ve();const e=$(h);if(e){e.classList.add("chon");e.scrollIntoView()}}else if(h.startsWith('bot-'))$(h)?.scrollIntoView();else if(LOP[h]){lop=h;ve()}}
+$('tim').oninput=ve;$('tt').innerHTML='';
+$('lop').onclick=e=>{const b=e.target.closest('button');if(!b)return;lop=lop===b.dataset.l?null:b.dataset.l;const k=b.dataset.l;ve();$('lop').querySelector(`[data-l=${k}]`).focus({preventScroll:true});if(lop)$('ds').scrollIntoView()};
+$('tt').onclick=e=>{const b=e.target.closest('button');if(!b)return;tt=tt===b.dataset.t?null:b.dataset.t;ve()};
+Promise.all([fetch('ds.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('../../so_lieu.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]).then(([d,sl])=>{D=d;D.luc=sl&&sl.luc;D.b.forEach(b=>{const v=sl&&sl.bot[b.id];b.d=v?[v.lai,v.dong,v.thang,v.mo]:null});D.r.forEach((x,i)=>x.i=i);D.r.forEach(x=>x.tk=bo([x.n,x.w,x.r,x.m,LOP[x.l][0],...(x.b||[]).map(ten)].join(' ')));D.r.sort((a,b)=>TH.indexOf(a.t)-TH.indexOf(b.t));const c=t=>D.r.filter(x=>x.t===t).length;
+$('dem').textContent=`${D.r.length} chiến thuật và bài kiểm tra, chia theo việc nó làm. ${c('d')} cái đang dùng, ghép thành ${D.b.length} bot demo.`;$('luc').textContent=!D.luc?'':`Lãi lỗ lúc ${new Date(D.luc*1e3).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}.`;
+$('tt').innerHTML=[...TH].map(t=>`<button type="button" class="${t}" data-t="${t}" aria-pressed="false"><i></i>${TT[t]} ${c(t)}</button>`).join('');ve();bots();di();addEventListener('hashchange',di)}).catch(()=>{$('dem').textContent='Chưa tải được danh sách. Tải lại trang giúp tôi.'});
+}</script></body></html>
